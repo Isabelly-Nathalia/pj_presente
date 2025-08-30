@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Mapa Interativo</title>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  <style>
+    #map {
+      height: 100vh;
+    }
+
+    .popup-img {
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      margin-bottom: 5px;
+    }
+
+    .leaflet-popup-content {
+      max-width: 250px;
+      word-wrap: break-word;
+    }
+
+    .leaflet-popup-content {
+      max-height: 400px;
+      overflow-y: auto;
+    }
+
+    .popup-title {
+      font-weight: bold;
+      font-size: 14px;
+      margin-bottom: 4px;
+    }
+
+    .popup-text {
+      font-size: 13px;
+      color: #333;
+    }
+
+    @media (max-width: 600px) {
+      .leaflet-popup-content {
+        max-width: 90vw;
+        max-height: 70vh;
+      }
+
+      .popup-title {
+        font-size: 16px;
+      }
+
+      .popup-text {
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="map"></div>
+
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <script>
+    var map = L.map('map').setView([-23.0536, -46.3583], 11);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; OpenStreetMap colaboradores'
+    }).addTo(map);
+
+    var conteudo1 = `
+    <img src="fotos/praia.jpeg" class="popup-img"/>
+      <div class="popup-title">Primeira viagem à praia!</div>
+      <div class="popup-text">Essa foi a nossa primeira viagem, vi a praia de um jeito novo com você</div>
+    `;
+
+    var conteudo2 = `
+    <img src="fotos/inicio.jpeg" class="popup-img"/>
+    <img src="fotos/suaCasa.jpeg" class="popup-img"/>
+    <img src="fotos/aniversario.jpeg" class="popup-img"/>
+      <div class="popup-title">Nossas ligações</div>
+      <div class="popup-text">Cada noite com você valeu a pena!</div>
+    `;
+
+    var conteudo3 = `
+    <img src="fotos/postagem.jpeg" class="popup-img"/>
+      <div class="popup-title">Postei pra você!</div>
+      <div class="popup-text">Postei essa foto louca pra que você interagisse</div>
+    `;
+
+    var conteudo4 = `
+    <img src="fotos/casamentoRodolfo.jpeg" class="popup-img"/>
+      <div class="popup-title">Casamento do Rodolfo</div>
+      <div class="popup-text">Nesse dia conheci toda a sua família</div>
+    `;
+
+    var conteudo5 = `
+    <img src="fotos/diaNamos1.jpeg" class="popup-img"/>
+      <div class="popup-title">Primeiro Dia dos Namorados</div>
+      <div class="popup-text">Nosso primeiro dia dos namorados foi importante, primeira aliança e almoçamos no McDonalds!</div>
+    `;
+
+    var conteudo6 = `
+    <img src="fotos/primeiraFoto.jpeg" class="popup-img"/>
+      <div class="popup-title">Primeira Foto!</div>
+      <div class="popup-text">Primeira foto que tiramos juntinhos, isso que a gente já estava namorando. Nessa casa foi o nosso início de muitas coisas, agradeço por isso</div>
+    `;
+
+    var conteudo7 = `
+    <img src="fotos/edmundo.jpeg" class="popup-img"/>
+      <div class="popup-title">Mais um passeio</div>
+      <div class="popup-text">Nesse dia fizemos uma sessão de fotos completa</div>
+    `;
+
+    var conteudo8 = `
+    <img src="fotos/casaVo.jpeg" class="popup-img"/>
+      <div class="popup-title">Primeiro aniversario do seu vô juntos</div>
+      <div class="popup-text">Já estava participando das fotos de família</div>
+    `;
+
+    var conteudo9 = `
+    <img src="fotos/peixe.jpeg" class="popup-img"/>
+      <div class="popup-title">Nosso peixinho Farofa</div>
+      <div class="popup-text">Em algum dos nossos aniversários você me deu ele</div>
+    `;
+
+    var conteudo10 = `
+    <img src="fotos/aparecida.jpeg" class="popup-img"/>
+      <div class="popup-title">Viagem pra Aparecida</div>
+      <div class="popup-text">A vida estava um caos mas a gente conseguiu se divertir</div>
+    `;
+
+    var conteudo11 = `
+    <img src="fotos/bebe.jpeg" class="popup-img"/>
+      <div class="popup-title">Meus dois amores</div>
+      <div class="popup-text">Você não podia falar pro Bê que não estava com ele bem pitico, eu resolvi isso</div>
+    `;
+
+    var conteudo12 = `
+    <img src="fotos/ricardo.jpeg" class="popup-img"/>
+      <div class="popup-title">Saindo pra jantar</div>
+      <div class="popup-text">Eu e você no Ricardo Japa</div>
+    `;
+
+    var conteudo13 = `
+    <img src="fotos/pracaBJP.jpeg" class="popup-img"/>
+      <div class="popup-title">Natal animado em Bom Jesus</div>
+      <div class="popup-text">Só a gente aproveitando as lindas decorações de uma cidade grande</div>
+    `;
+
+    var conteudo14 = `
+    <img src="fotos/cachoeira.jpeg" class="popup-img"/>
+      <div class="popup-title">Olha a gente na cachoeira</div>
+      <div class="popup-text">Nesse dia você me disse que não ia em cachoeiras porque sua mãe tinha medo de você morrer, fiquei torcendo pra isso não acontecer</div>
+    `;
+
+    var conteudo15 = `
+    <img src="fotos/tenis.jpeg" class="popup-img"/>
+      <div class="popup-title">Jogando tenis</div>
+      <div class="popup-text">Sua maior diversão sempre foi sair com meu pai</div>
+    `;
+
+    var conteudo16 = `
+    <img src="fotos/showGrilo1.jpeg" class="popup-img"/>
+      <div class="popup-title">Primeiro show do Grilo</div>
+      <div class="popup-text">Esse tinha sido o show da sua vida, você irradiava felicidade</div>
+    `;
+
+    var conteudo17 = `
+    <img src="fotos/onibus.jpeg" class="popup-img"/>
+      <div class="popup-title">Sempre andando de ônibus</div>
+      <div class="popup-text">Eu diria que o ônibus foi um ótimo aliado nosso</div>
+    `;
+
+    var conteudo18 = `
+    <img src="fotos/casamentoBrenda.jpeg" class="popup-img"/>
+      <div class="popup-title">Casamento da Brenda</div>
+      <div class="popup-text">Sei que ela não é sua prima favorita, mas a gente estava lindo esse dia</div>
+    `;
+
+    var conteudo19 = `
+    <img src="fotos/praia2.jpeg" class="popup-img"/>
+      <div class="popup-title">Praia de Santos</div>
+      <div class="popup-text">Esse dia foi um caos, mas a praia sempre é mais divertida com você</div>
+    `;
+
+    var conteudo20 = `
+    <img src="fotos/villalobos.jpeg" class="popup-img"/>
+      <div class="popup-title">Nossos passeios por SP</div>
+      <div class="popup-text">A gente só tirando foto porque era caro pra andar, pobreza miseraviii</div>
+    `;
+
+    var conteudo21 = `
+    <img src="fotos/mildias.jpeg" class="popup-img"/>
+      <div class="popup-title">Mil dias!</div>
+      <div class="popup-text">Nesse dia fazia 1000 dias que a minha vida tinha mudado pra melhor <3</div>
+    `;
+
+    var conteudo22 = `
+    <img src="fotos/cinea.jpeg" class="popup-img"/>
+      <div class="popup-title">Só batendo perna</div>
+      <div class="popup-text">Você sempre adorando os passeios com o seu melhor amigo: Marcelo Rocha</div>
+    `;
+
+    var conteudo23 = `
+    <img src="fotos/shopGuarulhos.jpeg" class="popup-img"/>
+      <div class="popup-title">Parceiro de Shopping</div>
+      <div class="popup-text">Tá pra nascer um homem que goste mais de gastar no shopping que você</div>
+    `;
+
+    var conteudo24 = `
+    <img src="fotos/cinemaAtibaia.jpeg" class="popup-img"/>
+      <div class="popup-title">Parceiro de cinema</div>
+      <div class="popup-text">Adoro ir no cinema com você <3</div>
+    `;
+
+    var conteudo25 = `
+    <img src="fotos/joanopolis.jpeg" class="popup-img"/>
+      <div class="popup-title">Surto</div>
+      <div class="popup-text">Obrigada por me acompanhar nesse surto que foi apresentar danças por aí</div>
+    `;
+
+    var conteudo26 = `
+    <img src="fotos/ifsp.jpeg" class="popup-img"/>
+      <div class="popup-title">IFSP - onde tudo começou</div>
+      <div class="popup-text">Olha o lugar respoonsável por te trazer até mim!</div>
+    `;
+
+    var conteudo27 = `
+    <img src="fotos/zoo.jpeg" class="popup-img"/>
+      <div class="popup-title">Zoológico, um dos seus lugares favoritos</div>
+      <div class="popup-text">Aqui você vira criança, adoro te ver feliz!</div>
+    `;
+
+    var conteudo28 = `
+    <img src="fotos/shopDomPedro.jpeg" class="popup-img"/>
+      <div class="popup-title">Nós e o Pitoco</div>
+      <div class="popup-text">Mais um dos dias que você gastou mais que eu</div>
+    `;
+
+    var conteudo29 = `
+    <img src="fotos/minhacasinha.jpeg" class="popup-img"/>
+      <div class="popup-title">Nós</div>
+      <div class="popup-text">É assim que eu gosto da gente, juntinhos e fazendo graça!</div>
+    `;
+
+    var conteudo30 = `
+    <img src="fotos/formatura.jpeg" class="popup-img"/>
+      <div class="popup-title">Momentos importantes</div>
+      <div class="popup-text">Você esteve presente em momentos importantes e te quero em todos os próximos</div>
+    `;
+
+    var conteudo31 = `
+    <img src="fotos/carro.jpeg" class="popup-img"/>
+      <div class="popup-title">Seu carrinho!</div>
+      <div class="popup-text">Fiquei tão feliz por você por ter seu carrinho pra levar eu passear</div>
+    `;
+
+    var conteudo32 = `
+    <img src="fotos/showLouis.jpeg" class="popup-img"/>
+    <img src="fotos/showJao.jpeg" class="popup-img"/>
+      <div class="popup-title">Homem que mais me faz feliz!</div>
+      <div class="popup-text">Obrigada por participar desses momentos, ficaram gravados na minha mente e no meu coração</div>
+    `;
+
+    var conteudo33 = `
+    <img src="fotos/boliche.jpeg" class="popup-img"/>
+      <div class="popup-title">Dia do boliche (e de quebra, meu aniversário)</div>
+      <div class="popup-text">Adoro te levar pela primeira vez pra viver as coisas, quase te perdoo por ter ganhado de mim</div>
+    `;
+
+    var conteudo34 = `
+    <img src="fotos/aeroSP.jpeg" class="popup-img"/>
+      <div class="popup-title">Nosso primeiro voo juntos</div>
+      <div class="popup-text">Esse foi seu primeiro voo, nosso primeiro passo pra nossa primeira viagem sozinhos, mais feliz do que nunca</div>
+    `;
+
+    var conteudo35 = `
+    <img src="fotos/shopMuller.jpeg" class="popup-img"/>
+      <div class="popup-title">Shopping Mueller</div>
+      <div class="popup-text">Nossa segunda casa na viagem, adorei jantar e ver filme aqui com você</div>
+    `;
+
+    var conteudo36 = `
+    <img src="fotos/shopEstacao.jpeg" class="popup-img"/>
+      <div class="popup-title">Shopping Estação</div>
+      <div class="popup-text">Olha o shopping que tinha museu, nesse dia a gente rodou todos os shoppings a pé lembra? Valeu a pena só por estar com você</div>
+    `;
+
+    var conteudo37 = `
+    <img src="fotos/shopLargo.jpeg" class="popup-img"/>
+      <div class="popup-title">Shopping Curitiba</div>
+      <div class="popup-text">Primeiro dia do ano e a gente só passeando e ganhando chaveiro nas máquinas, e o charme é você de chinelo</div>
+    `;
+
+    var conteudo38 = `
+    <img src="fotos/bosque.jpeg" class="popup-img"/>
+      <div class="popup-title">Bosque do Alemão</div>
+      <div class="popup-text">Nossa primeira parada no dia de passeios, lembro da vergonha que foi essa foto</div>
+    `;
+
+    var conteudo39 = `
+    <img src="fotos/opera.jpeg" class="popup-img"/>
+      <div class="popup-title">Opera de Arame</div>
+      <div class="popup-text">Uma das nossas paradas, ainda vamos assistir um show lá!</div>
+    `;
+
+    var conteudo40 = `
+    <img src="fotos/tangua.jpeg" class="popup-img"/>
+      <div class="popup-title">Parque Tangua</div>
+      <div class="popup-text">O lugarzinho bonito, bora morar lá pra ir passear de novo?</div>
+    `;
+
+    var conteudo41 = `
+    <img src="fotos/rua24.jpeg" class="popup-img"/>
+      <div class="popup-title">Rua 24 horas</div>
+      <div class="popup-text">A gente precisa voltar pra lá buscar os discos!!</div>
+    `;
+
+    var conteudo42 = `
+    <img src="fotos/jardimB.jpeg" class="popup-img"/>
+      <div class="popup-title">Jardim Botânico</div>
+      <div class="popup-text">Lindo passeio, nossa última parada antes de cair o mundo e a gente congelar no ônibus de dois andares (não pensado para chuva)</div>
+    `;
+
+    var conteudo43 = `
+    <img src="fotos/hard.jpeg" class="popup-img"/>
+      <div class="popup-title">Hard Rock</div>
+      <div class="popup-text">Foto só pra falar que foi mesmo</div>
+    `;
+
+    var conteudo44 = `
+    <img src="fotos/museu.jpeg" class="popup-img"/>
+      <div class="popup-title">Museu Oscar Niemeyer</div>
+      <div class="popup-text">Museu lindo, espero que tenha gostado tanto quanto eu! E se me perguntarem um trauma eu com certeza diria: bicicleta!</div>
+    `;
+
+    var conteudo45 = `
+    <img src="fotos/foto.jpeg" class="popup-img"/>
+      <div class="popup-title">Shopping Pátio Batel</div>
+      <div class="popup-text">Ai ai esse shopping, não tiramos foto nele porque o medo de tirar o samsung do bolso e ser expulso era grande, mas não podia faltar</div>
+    `;
+
+    var conteudo46 = `
+    <img src="fotos/anonovo.jpeg" class="popup-img"/>
+      <div class="popup-title">Nossa casinha (por 5 dias)</div>
+      <div class="popup-text">Adorei passar os dias com você, e a foto foi só pra deixar marcado a melhor janta de ano novo!</div>
+    `;
+
+    var conteudo47 = `
+    <img src="fotos/aeroCuri.jpeg" class="popup-img"/>
+      <div class="popup-title">Aeroporto Internacional de Curitiba</div>
+      <div class="popup-text">Aqui encerramos nossa primeira viagem, não vejo a hora da próxima! (Obs: nunca mais viajar com time de futebol, pra que abusar?)</div>
+    `;
+
+    var conteudo47 = `
+    <img src="fotos/aeroCuri.jpeg" class="popup-img"/>
+      <div class="popup-title">Aeroporto Internacional de Curitiba</div>
+      <div class="popup-text">Aqui encerramos nossa primeira viagem, não vejo a hora da próxima! (Obs: nunca mais viajar com time de futebol, pra que abusar?)</div>
+    `;
+
+    var conteudo48 = `
+    <img src="fotos/vestCasa.jpeg" class="popup-img"/>
+      <div class="popup-title">Seu aniversário</div>
+      <div class="popup-text">Nada melhor que alimentar seu dragão depois de pular por uma hora que nem louco né?</div>
+    `;
+
+    var conteudo49 = `
+    <img src="fotos/leao.jpeg" class="popup-img"/>
+      <div class="popup-title">Aniversário do Bê</div>
+      <div class="popup-text">Adoro sua companhia nesses lugares (ainda vou trabalhar como animadora de festa e quero sua ajuda!)</div>
+    `;
+
+    var conteudo50 = `
+    <img src="fotos/bierizal.jpeg" class="popup-img"/>
+      <div class="popup-title">Jantar Surpresa</div>
+      <div class="popup-text">Tudo bem que a comida era ruim, mas esse dia foi especial. Você me chamando do nada pra jantar fez eu me sentir importante (e bonita)</div>
+    `;
+
+    var conteudo51 = `
+    <img src="fotos/showGrilo2.jpeg" class="popup-img"/>
+      <div class="popup-title">Melhor dia da sua vida!</div>
+      <div class="popup-text">Que dia memorável! Nunca te vi tão feliz, senti que era o seu lugar no mundo e espero poder te proporcionar isso mais vezes</div>
+    `;
+
+    var conteudo52 = `
+    <img src="fotos/cafe.jpeg" class="popup-img"/>
+      <div class="popup-title">Cafezinho bão</div>
+      <div class="popup-text">A gente foi pra comemorar meu aniversário mas assim se quiser casar por ali eu topo!!</div>
+    `;
+
+    var conteudo53 = `
+    <img src="fotos/trilha.jpeg" class="popup-img"/>
+      <div class="popup-title">Trilha</div>
+      <div class="popup-text">Sou a melhor do mundo por topar acordar cedo pra ir com você, mas eu iria outras 20 vezes só pra ficar junto (na próxima a gente chega lá!)</div>
+    `;
+
+    var conteudo54 = `
+    <img src="fotos/centro.jpeg" class="popup-img"/>
+      <div class="popup-title">Centro de Bragança</div>
+      <div class="popup-text">Adoro bater perna com você, indepente do lugar</div>
+    `;
+
+    var conteudo55 = `
+    <img src="fotos/lets.jpeg" class="popup-img"/>
+      <div class="popup-title">Let's Eat</div>
+      <div class="popup-text">Não podia não colocar esse dia que macarrão virou lanche, você tá taaaao bonito</div>
+    `;
+
+    var conteudo56 = `
+    <img src="fotos/paodeacucar.jpeg" class="popup-img"/>
+      <div class="popup-title">Pão de açucar</div>
+      <div class="popup-text">A gente morto de fome e você falando "Imagina só se para de pegar e a gente fica preso aqui?" Trauma na certa</div>
+    `;
+
+    var conteudo57 = `
+    <img src="fotos/bobs.jpeg" class="popup-img"/>
+      <div class="popup-title">Domingo a tarde e um milkshake</div>
+      <div class="popup-text">Primeira vez que fomos pra Atibaia de carro!!! Eu fiquei super feliz e de quebra comemos sorvetinho e batata frita com muiiito molho</div>
+    `;
+
+    L.marker([-23.4939, -45.0670]).addTo(map).bindPopup(conteudo1);
+    L.marker([-23.05709495927079, -46.362783947086704]).addTo(map).bindPopup(conteudo2);
+    L.marker([-22.96374485751686, -46.523854589418235]).addTo(map).bindPopup(conteudo3);
+    L.marker([-23.053805494971122, -46.35994961024917]).addTo(map).bindPopup(conteudo4);
+    L.marker([-23.12093492329878, -46.5544427143551]).addTo(map).bindPopup(conteudo5);
+    L.marker([-23.12474533104275, -46.59155385668197]).addTo(map).bindPopup(conteudo6);
+    L.marker([-23.116899266521592, -46.53634760290353]).addTo(map).bindPopup(conteudo7);
+    L.marker([-23.07576074975043, -46.39815418650854]).addTo(map).bindPopup(conteudo8);
+    L.marker([-23.053551220717416, -46.362513296178925]).addTo(map).bindPopup(conteudo9);
+    L.marker([-22.85037969208468, -45.23371392606659]).addTo(map).bindPopup(conteudo10);
+    L.marker([-23.141252295453377, -46.46665821824728]).addTo(map).bindPopup(conteudo11);
+    L.marker([-23.1370136907779, -46.46594098941121]).addTo(map).bindPopup(conteudo12);
+    L.marker([-23.136157821848617, -46.46515241996648]).addTo(map).bindPopup(conteudo13);
+    L.marker([-22.85805199057207, -46.334143844704656]).addTo(map).bindPopup(conteudo14);
+    L.marker([-22.854821669373745, -46.32741099632838]).addTo(map).bindPopup(conteudo15);
+    L.marker([-23.52571827609104, -46.54845101426697]).addTo(map).bindPopup(conteudo16);
+    L.marker([-23.114680290950854, -46.55816469708452]).addTo(map).bindPopup(conteudo17);
+    L.marker([-23.5931872758288, -46.25406841349146]).addTo(map).bindPopup(conteudo18);
+    L.marker([-23.9692249017347, -46.3807069381402]).addTo(map).bindPopup(conteudo19);
+    L.marker([-23.546493989615072, -46.73085093493137]).addTo(map).bindPopup(conteudo20);
+    L.marker([-23.053453830900438, -46.36086921825076]).addTo(map).bindPopup(conteudo21);
+    L.marker([-22.975954248403944, -46.545489804762326]).addTo(map).bindPopup(conteudo22);
+    L.marker([-23.481989776228218, -46.54782070734716]).addTo(map).bindPopup(conteudo23);
+    L.marker([-23.116352500598026, -46.5523133624291]).addTo(map).bindPopup(conteudo24);
+    L.marker([-22.928491097259364, -46.27379733564733]).addTo(map).bindPopup(conteudo25);
+    L.marker([-22.948478706972075, -46.55859189312527]).addTo(map).bindPopup(conteudo26);
+    L.marker([-23.650666097124958, -46.620449504735035]).addTo(map).bindPopup(conteudo27);
+    L.marker([-22.847358650796643, -47.06304013175036]).addTo(map).bindPopup(conteudo28);
+    L.marker([-23.052873768226792, -46.36476011436987]).addTo(map).bindPopup(conteudo29);
+    L.marker([-22.955408289565543, -46.542975410110316]).addTo(map).bindPopup(conteudo30);
+    L.marker([-23.090484439506316, -46.42079496243016]).addTo(map).bindPopup(conteudo31);
+    L.marker([-23.52740795642466, -46.678411398921796]).addTo(map).bindPopup(conteudo32);
+    L.marker([-23.125160637374094, -46.553123404756384]).addTo(map).bindPopup(conteudo33);
+    L.marker([-23.625336477095402, -46.658489085374896]).addTo(map).bindPopup(conteudo34);
+    L.marker([-25.423436597852817, -49.27021517582379]).addTo(map).bindPopup(conteudo35);
+    L.marker([-25.4379321160604, -49.26542419410387]).addTo(map).bindPopup(conteudo36);
+    L.marker([-25.44062123866625, -49.277327684452544]).addTo(map).bindPopup(conteudo37);
+    L.marker([-25.40439928833479, -49.288105298494536]).addTo(map).bindPopup(conteudo38);
+    L.marker([-25.384550026764227, -49.276230346989365]).addTo(map).bindPopup(conteudo39);
+    L.marker([-25.378903641899164, -49.28237503267942]).addTo(map).bindPopup(conteudo40);
+    L.marker([-25.434653377115506, -49.27643674232764]).addTo(map).bindPopup(conteudo41);
+    L.marker([-25.44293720027672, -49.23897406551939]).addTo(map).bindPopup(conteudo42);
+    L.marker([-25.43814735892807, -49.28105479116788]).addTo(map).bindPopup(conteudo43);
+    L.marker([-25.409821800432084, -49.26707065616563]).addTo(map).bindPopup(conteudo44);
+    L.marker([-25.442861659528518, -49.29080257582299]).addTo(map).bindPopup(conteudo45);
+    L.marker([-25.415502744147236, -49.27126819116894]).addTo(map).bindPopup(conteudo46);
+    L.marker([-25.531363941331655, -49.17403683349147]).addTo(map).bindPopup(conteudo47);
+    L.marker([-23.16541916006696, -46.57540213359098]).addTo(map).bindPopup(conteudo48);
+    L.marker([-23.114562580151862, -46.56187637532767]).addTo(map).bindPopup(conteudo49);
+    L.marker([-23.059698236994787, -46.367164114840705]).addTo(map).bindPopup(conteudo50);
+    L.marker([-23.528309083860353, -46.669675704739994]).addTo(map).bindPopup(conteudo51);
+    L.marker([-23.253671991591943, -46.59512417591497]).addTo(map).bindPopup(conteudo52);
+    L.marker([-23.02139018961039, -46.35060907856383]).addTo(map).bindPopup(conteudo53);
+    L.marker([-22.953149341106254, -46.541826418254914]).addTo(map).bindPopup(conteudo54);
+    L.marker([-23.130521110971483, -46.55430525520937]).addTo(map).bindPopup(conteudo55);
+    L.marker([-23.129161334673768, -46.55386828551721]).addTo(map).bindPopup(conteudo56);
+    L.marker([-23.126866408497946, -46.553941154881066]).addTo(map).bindPopup(conteudo57);
+
+
+  </script>
+</body>
+
+</html>
